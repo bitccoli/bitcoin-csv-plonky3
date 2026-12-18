@@ -13,8 +13,8 @@ In **Client-Side Validation (CSV)**, asset state and rules live **off-chain**, a
 2. **Off-chain asset validity** (conservation, ownership, issuance caps, no double-spends, and programmable covenants).
 
 To isolate the impact of the off-chain proof/covenant engine from the Bitcoin plumbing, we split our prototype into two standalone repositories sharing a **byte-for-byte identical** `crates/csv-core/` (`1,545` Rust LOC):
-- **`bitcoin-csv-plonky3`**: Pure-Rust post-quantum Plonky3 STARKs + in-circuit 32-slot VM.
-- **`bitcoin-csv-lean`**: Lean 4 Proof-Carrying Covenants (PCC) + VOLE-in-the-Head (VOLEitH).
+- **[`bitccoli/bitcoin-csv-plonky3`](https://github.com/bitccoli/bitcoin-csv-plonky3)**: Pure-Rust post-quantum Plonky3 STARKs + in-circuit 32-slot VM.
+- **[`bitccoli/bitcoin-csv-lean`](https://github.com/bitccoli/bitcoin-csv-lean)**: Lean 4 Proof-Carrying Covenants (PCC) + VOLE-in-the-Head (VOLEitH).
 
 ```bash
 diff -rq bitcoin-csv-plonky3/crates/csv-core bitcoin-csv-lean/crates/csv-core
