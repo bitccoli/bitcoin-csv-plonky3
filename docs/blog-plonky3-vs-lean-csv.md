@@ -62,13 +62,13 @@ diff -rq bitcoin-csv-plonky3/crates/csv-core bitcoin-csv-lean/crates/csv-core
 |---|---:|---:|---:|---|
 | **Plonky3 Shielded** (plain) | **530,195 B** (~518 KB) | **101.97 ms** | **24.28 ms** | Zero-knowledge |
 | **Plonky3 Shielded** (covenant `SpendVmOp`) | **527,987 B** (~516 KB) | **203.06 ms** | **23.61 ms** | Zero-knowledge |
-| **Lean 4 PCC Public** (covenant) | **358 B** *(ref)* / **759,871 B** *(cold cert)* | **0.002 ms** | **0.73 ms** *(warm)* / **267.19 ms** *(cold)* | Public |
-| **Lean 4 PCC + VOLEitH** (plain) | **94,396 B** (~92 KB) | **1,392.29 ms** | **1,028.37 ms** | Zero-knowledge |
-| **Lean 4 PCC + VOLEitH** (covenant) | **94,442 B** (~92 KB) | **1,405.93 ms** | **1,188.95 ms** | Zero-knowledge |
+| **Lean 4 PCC Public** (covenant) | **358 B** *(ref)* / **759,871 B** *(cold cert)* | **0.002 ms** | **0.74 ms** *(warm)* / **191.77 ms** *(cold)* | Public |
+| **Lean 4 PCC + VOLEitH** (plain) | **54,924 B** (~53.6 KB) | **101.74 ms** | **58.60 ms** | Zero-knowledge |
+| **Lean 4 PCC + VOLEitH** (covenant) | **54,970 B** (~53.7 KB) | **101.34 ms** | **58.94 ms** | Zero-knowledge |
 
 ### Key Takeaways
-- **5.6× smaller shielded proofs with VOLEitH:** `94 KB` vs. `528 KB`—without any FRI/NTT machinery—and that gap widens further if you optimize `csv-zk-vole` with SIMD/lookup-table `LowMC` or `AES` and bit-sliced `Gf128` multiplication.
-- **24 ms vs. ~1.1 s verification:** Plonky3's FRI verifier is ~45× faster than our unoptimized prototype VOLEitH verifier (which uses a 128-iteration `Gf128` multiply loop and rebuilds the circuit per verify) and supports recursive epoch folding.
-- **Expressiveness vs. Simplicity:** `bitcoin-csv-plonky3` is pure Rust (`11,153` LOC) with zero Lean tooling. `bitcoin-csv-lean` cuts Rust code by nearly 3× (`4,046` LOC + `4,535` Lean 4 LOC) and lets covenant authors use full Lean 4 types and kernel-checked proofs instead of a 32-slot assembly VM.
+- **9.6× smaller shielded proofs with VOLEitH:** `54.9 KB` vs. `530 KB`—without any FRI/NTT machinery—and proving matches Plonky3 on plain transfers (`101.7 ms` vs `102.0 ms`) while running **2× faster** on covenant transfers (`101.3 ms` vs `203.1 ms`), because Lean PCC handles the covenant outside the ZK circuit.
+- **24 ms vs. 59 ms verification:** Plonky3's FRI verifier is ~2.4× faster and supports recursive epoch folding, whereas VOLEitH verifies in ~59 ms via parallel GGM tree reconstruction, cached `OnceLock` circuit topology, and ARM64 `PMULL` `GF(2^128)` arithmetic.
+- **Expressiveness vs. Simplicity:** `bitcoin-csv-plonky3` is pure Rust (`11,153` LOC) with zero Lean tooling. `bitcoin-csv-lean` cuts Rust code by ~2.6× (`4,295` LOC + `4,535` Lean 4 LOC) and lets covenant authors use full Lean 4 types and kernel-checked proofs instead of a 32-slot assembly VM.
 
 *(For classical elliptic-curve recursive PCD, see also the earlier Ragu-based prototype, **RAGU SPV**.)*

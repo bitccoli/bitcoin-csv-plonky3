@@ -24,16 +24,16 @@ Both repositories share a byte-for-byte identical `crates/csv-core/` (`1,545` Ru
 |---|---:|---:|---:|---|
 | **Plonky3 Shielded** (plain 1-in 2-out) | **530,195 B** (~518 KB) | **101.97 ms** | **24.28 ms** | 6-AIR `HidingFriPcs` (`KoalaBear`, `Poseidon2`) |
 | **Plonky3 Shielded** (covenant `SpendVmOp`) | **527,987 B** (~516 KB) | **203.06 ms** | **23.61 ms** | 64-bit `out0` check in `SpendVmAir` |
-| **Lean 4 PCC Public** (covenant, zero ZK) | **358 B** *(ref)* / **759,871 B** *(cold cert)* | **0.002 ms** | **0.732 ms** *(warm)* / **267.19 ms** *(cold `nanoda_lib`)* | Transparent amounts/notes; Lean kernel checks covenant |
-| **Lean 4 PCC + VOLEitH Shielded** (plain) | **94,396 B** (~92 KB) | **1,392.29 ms** | **1,028.37 ms** | LowMC-256 + QuickSilver VOLEitH ($\tau=16$, depth-8 tree) |
-| **Lean 4 PCC + VOLEitH Shielded** (covenant) | **94,442 B** (~92 KB) | **1,405.93 ms** | **1,188.95 ms** | VOLEitH shielded spend + `nanoda_lib` PCC ref |
+| **Lean 4 PCC Public** (covenant, zero ZK) | **358 B** *(ref)* / **759,871 B** *(cold cert)* | **0.002 ms** | **0.741 ms** *(warm)* / **191.77 ms** *(cold `nanoda_lib`)* | Transparent amounts/notes; Lean kernel checks covenant |
+| **Lean 4 PCC + VOLEitH Shielded** (plain) | **54,924 B** (~53.6 KB) | **101.74 ms** | **58.60 ms** | LowMC-256 Davies-Meyer + QuickSilver VOLEitH ($\tau=16$, depth-8 tree, parallel + `PMULL`) |
+| **Lean 4 PCC + VOLEitH Shielded** (covenant) | **54,970 B** (~53.7 KB) | **101.34 ms** | **58.94 ms** | VOLEitH shielded spend + `nanoda_lib` PCC ref |
 
 ## Codebase Footprint
 
 | Metric | `bitcoin-csv-plonky3` | `bitcoin-csv-lean` |
 |---|---:|---:|
 | **Shared `csv-core` Rust LOC** | 1,545 | 1,545 |
-| **Total Rust `src/` LOC** | 11,153 | 4,046 |
+| **Total Rust `src/` LOC** | 11,153 | 4,295 |
 | **Lean 4 `formal/Cmyk/` LOC** | 0 | 4,535 |
 | **Workspace crates** | 5 (`csv-core`, `csv-vm`, `csv-zk-p3`, `csv-p3-recursion`, `csv-wallet`) | 3 (`csv-core`, `csv-pcc`, `csv-zk-vole`) |
 
