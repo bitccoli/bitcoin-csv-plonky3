@@ -11,14 +11,16 @@ pub const ZERO_DIGEST32: Digest32 = [0u8; 32];
 /// Public statement proved by any shielded spend backend (Plonky3 STARK or VOLEitH).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SpendStatement {
-    pub note_root: Digest32,
-    pub nf_root: Digest32,
+    pub epoch: u64,
+    pub epoch_root: Digest32,
+    pub prev_chain_head: Digest32,
     pub in_note_cm: Digest32,
     pub out0_cm: Digest32,
     pub out1_cm: Digest32,
     pub nullifier: Digest32,
     pub fee: u64,
-    pub covenant_hash: Digest32,
+    pub contract_id: Digest32,
+    pub ctx_hash: Digest32,
 }
 
 #[derive(Error, Debug)]

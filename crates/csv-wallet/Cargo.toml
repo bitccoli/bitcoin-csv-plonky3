@@ -1,0 +1,20 @@
+[package]
+name = "csv-wallet"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[features]
+default = ["ml-kem"]
+ml-kem = ["csv-zk-p3/ml-kem"]
+
+[dependencies]
+blake2b_simd = "1"
+chacha20poly1305 = "0.10"
+csv-zk-p3 = { path = "../csv-zk-p3", default-features = false, features = ["plonky3"] }
+rand.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+bitcoin = "0.32"
+p3-field = "0.9.0-rc.2"

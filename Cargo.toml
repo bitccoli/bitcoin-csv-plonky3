@@ -2,6 +2,10 @@
 resolver = "2"
 members = [
     "crates/csv-core",
+    "crates/csv-vm",
+    "crates/csv-zk-p3",
+    "crates/csv-p3-recursion",
+    "crates/csv-wallet",
 ]
 
 [workspace.package]

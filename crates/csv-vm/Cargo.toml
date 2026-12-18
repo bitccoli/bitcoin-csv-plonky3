@@ -1,0 +1,10 @@
+[package]
+name = "csv-vm"
+description = "CMYK VM v0: reference interpreter and assembler (plans/02a-csv-vm.md)"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+blake2b_simd = "1"
+thiserror.workspace = true

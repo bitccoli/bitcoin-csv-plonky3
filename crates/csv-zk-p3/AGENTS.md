@@ -1,0 +1,8 @@
+# `crates/cmyk-zk` Boundary Rules
+
+1. **Single epoch transition:** `EpochChainVerifier::verify_next` and `PqEpochLedger::seal_epoch` must share `apply_epoch_batch` in `src/p3/sync/verifier.rs`. Never duplicate validation logic between sealer and verifier.
+2. **Pinned genesis & authorized mints:** `EpochChainVerifier::new()` must start from `genesis_chain_head()` with empty notes/assets/nullifiers. Notes enter only via verified `AuthorizedMint` (FIPS 205 `SLH-DSA-SHA2-128s` signature + native checked `u64` cap check + `compute_note_cm` in `src/p3/mint_air.rs`) or verified `SpendBundle` outputs.
+3. **Cross-AIR binding:** Every AIR in `src/p3/spend/` (`SpendConservationAir`, `SpendBindingAir`, `SpendImt4Air`, `SpendCustodyAir`, `SpendVmAir`) must pin active/first/last-row schedules and LogUp bus multiplicities (`Count::bounded` must still be constrained in the AIR).
+4. **Stateful anchoring:** Never expose a stateless `select_op_return` that discards `EpochChainVerifier` history; all Bitcoin publication framing and selection lives in `src/bitcoin_anchor.rs` via `AnchorCheckpoint`. Derive eligibility from authenticated Bitcoin data and full replay, with the same decision across feature profiles.
+5. **Feature-gated optional surfaces:** Keep `ml-kem` (note-opening KEM) and `whir-recursion` (`EpochTransitionAir` + `cmyk-p3-recursion`) cleanly gated so `--no-default-features --features plonky3` builds and tests with zero lattice/recursion crates.
+6. **FFI rebuild:** Any change to `src/ffi.rs` or `p3/` requires rebuilding `cargo build --release --locked --offline -p cmyk-zk` before running `formal/` FFI checks.
